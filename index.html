@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#173f35">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>Fishing Fieldbook</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div class="brand">🎣 Fishing Fieldbook</div><span id="saveStatus">Saved on this phone</span></header>
+<nav>
+<button class="active" data-tab="home">Home</button>
+<button data-tab="trip">New Trip</button>
+<button data-tab="catch">Add Fish</button>
+<button data-tab="records">Records</button>
+<button data-tab="analysis">Analysis</button>
+<button data-tab="backup">Backup</button>
+</nav>
+<main>
+<section id="home" class="tab active">
+<h1>Your fishing season</h1><p class="muted">Your private fishing notebook. Entries save on this phone and work offline after installation.</p>
+<div class="stats"><article><b id="tripTotal">0</b><small>Trips</small></article><article><b id="fishTotal">0</b><small>Fish logged</small></article><article><b id="wrTotal">—</b><small>Average Wr</small></article></div>
+<div class="panel"><h2>Recent trips</h2><div id="recentTrips" class="empty">No trips yet. Start by recording an outing.</div></div>
+<div class="panel"><h2>Quick start</h2><button class="primary" onclick="tab('trip')">＋ Record a fishing trip</button></div>
+</section>
+<section id="trip" class="tab">
+<h1>Fishing trip</h1>
+<form id="tripForm" class="panel grid">
+<label>Date<input name="date" type="date" required></label>
+<label>Waterbody<input name="waterbody" list="waters" placeholder="Lake or pond" required></label>
+<datalist id="waters"><option>Cambridge Lakes</option><option>Lake Holiday</option><option>Pierce Lake</option><option>Shabbona Lake</option><option>Busse Woods</option><option>Voyageurs Landing</option><option>Lauderdale Lakes</option><option>Pewaukee Lake</option></datalist>
+<label>Area / spot<input name="spot" placeholder="West weed edge, point…"></label>
+<label>Platform<select name="platform"><option>Kayak</option><option>Boat</option><option>Bank</option><option>Wading</option></select></label>
+<label>Start time<input name="start" type="time"></label><label>End time<input name="end" type="time"></label>
+<label>Air temp (°F)<input name="airTemp" type="number" step=".1"></label><label>Water temp (°F)<input name="waterTemp" type="number" step=".1"></label>
+<label>Wind speed (mph)<input name="wind" type="number" step=".1"></label><label>Wind direction<input name="windDir" placeholder="SW"></label>
+<label>Water clarity<input name="clarity" placeholder="e.g. 24 in Secchi"></label><label>Weather / sky<input name="weather" placeholder="Partly cloudy"></label>
+<label>Depth range (ft)<input name="depth" placeholder="4–7"></label><label>Dissolved oxygen (mg/L)<input name="do" type="number" step=".1"></label>
+<label class="wide">Structure and cover<textarea name="structure" rows="2" placeholder="Weed edge, rock, wood, drop-off…"></textarea></label>
+<label class="wide">Trip objective and notes<textarea name="notes" rows="3"></textarea></label>
+<button class="primary wide" type="submit">Save trip</button>
+</form>
+</section>
+<section id="catch" class="tab">
+<h1>Record a fish</h1>
+<form id="catchForm" class="panel grid">
+<label>Trip<select name="tripId" id="tripChoice" required></select></label>
+<label>Species<select name="species" id="species" required><option value="">Choose species</option><option>Largemouth Bass</option><option>Smallmouth Bass</option><option>Spotted Bass</option><option>Northern Pike</option><option>Muskellunge</option><option>Walleye</option><option>Yellow Perch</option><option>Black Crappie</option><option>Bluegill</option><option>Other</option></select></label>
+<label>Length (inches)<input name="length" type="number" min="0" step=".1" required></label>
+<label>Weight (pounds)<input name="weight" type="number" min="0" step=".01" required></label>
+<label>Lure / bait<input name="lure" placeholder="Texas-rig worm, spinnerbait…"></label>
+<label>Color<input name="color"></label><label>Technique<input name="technique"></label><label>Depth caught (ft)<input name="depth" type="number" step=".1"></label>
+<label>Water temp (°F)<input name="waterTemp" type="number" step=".1"></label>
+<label>Fish photo<input name="photo" type="file" accept="image/*" capture="environment"></label>
+<label class="wide">Notes<textarea name="notes" rows="2"></textarea></label>
+<div class="wide wr"><b>Relative weight (Wr)</b><strong id="wrPreview">Enter species, length and weight.</strong><small id="wrExplanation">Wr = 100 × actual weight ÷ standard weight for that species and length. A validated reference equation is required; no guessed values are used.</small></div>
+<button class="primary wide" type="submit">Save fish</button>
+</form>
+</section>
+<section id="records" class="tab">
+<h1>Records</h1><div class="panel"><h2>Trips</h2><div id="tripRecords" class="empty">No trips recorded.</div></div>
+<div class="panel"><h2>Fish</h2><div id="fishRecords" class="empty">No fish recorded.</div></div>
+</section>
+<section id="analysis" class="tab">
+<h1>Analysis</h1><div class="stats"><article><b id="bassCount">0</b><small>Bass</small></article><article><b id="pikeCount">0</b><small>Pike / muskie</small></article><article><b id="biggest">—</b><small>Heaviest (lb)</small></article></div>
+<div class="panel"><h2>Catch by species</h2><div id="speciesSummary" class="empty">Log fish to build your statistics.</div></div>
+<div class="panel"><h2>Relative weight</h2><p>Once a recognized standard-weight equation or table is added for each species, the app can calculate individual Wr and compare averages by lake, season, and technique.</p><div id="wrSummary" class="empty">No validated Wr reference table is configured yet.</div></div>
+</section>
+<section id="backup" class="tab">
+<h1>Backup & computer review</h1>
+<div class="panel"><h2>Protect your records</h2><p>Download a full backup periodically. Keep it in the Files app or Google Drive. CSV files open in Google Sheets or Excel.</p>
+<button id="jsonExport" class="primary">Download full backup (JSON)</button>
+<div class="actions"><button id="tripCsv">Export trips CSV</button><button id="fishCsv">Export fish CSV</button></div>
+<label class="filelabel">Restore a JSON backup<input id="restoreFile" type="file" accept="application/json"></label></div>
+<div class="panel"><h2>Google Sheets</h2><p>This starter app does not yet have an authenticated Google account connection. For now, export the CSV files and import them into Google Sheets. A secure automatic sync can be added after the app is hosted and connected to your Google account.</p></div>
+<div class="panel"><h2>iPhone installation</h2><ol><li>Host this folder at an HTTPS web address.</li><li>Open that address in Safari on your iPhone.</li><li>Tap Share, then Add to Home Screen.</li><li>Open it from the new home-screen icon. After the first successful load, the app shell is cached for offline use.</li></ol></div>
+</section>
+</main>
+<footer>Fishing Fieldbook · Private, local-first starter app</footer>
+<script src="app.js"></script>
+</body></html>
